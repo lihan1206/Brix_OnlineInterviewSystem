@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: interview_backend
+    restart: always
+    ports:
+      - "8099:8080"
+    volumes:
+      - uploads_data:/app/uploads
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:interview_system;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD:
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+  frontend:
+    build: ./frontend
+    container_name: interview_frontend
+    restart: always
+    ports:
+      - "3001:80"
+    volumes:
+      - uploads_data:/usr/share/nginx/html/uploads
+    depends_on:
+      - backend
+
+volumes:
+  uploads_data:
